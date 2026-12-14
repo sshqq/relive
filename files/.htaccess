@@ -1,0 +1,22 @@
+# Тут лежать файли користувачів: жоден скрипт не виконується, віддаються лише медіафайли
+Options -Indexes -ExecCGI
+
+<IfModule mod_php.c>
+	php_flag engine off
+</IfModule>
+<IfModule mod_mime.c>
+	RemoveHandler .php .php3 .php4 .php5 .php7 .php8 .phtml .phar .phps .cgi .pl .py .sh .shtml
+	RemoveType .php .php3 .php4 .php5 .php7 .php8 .phtml .phar .phps
+</IfModule>
+
+<IfModule mod_authz_core.c>
+	Require all denied
+	<FilesMatch "^[A-Za-z0-9_-]+\.(?i:jpe?g|png|gif|webp|ico|mp3|ogg|m4a)$">
+		Require all granted
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+	Header set Content-Security-Policy "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox"
+</IfModule>

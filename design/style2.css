@@ -1,0 +1,60 @@
+/* Адаптація: широкі монітори, ноутбуки, планшети, телефони */
+
+@media (min-width: 1500px) {
+	.head_in, .body, .player_in, .player_list {max-width: 1280px;}
+	.body {grid-template-columns: 240px minmax(0, 1fr) 260px;}
+	.logo {width: 240px;}
+}
+
+/* Ноутбук: без правої колонки */
+@media (max-width: 1080px) {
+	.body {grid-template-columns: 200px minmax(0, 1fr);}
+	.content_right {display: none;}
+	.guest .content_right {display: block;}
+	.foot_mobile {display: block; text-align: center; padding-bottom: 16px;}
+	.foot_mobile .panel_foot {justify-content: center;}
+	.guest .foot_mobile {display: none;}
+}
+
+/* Планшет і телефон: меню у шапці */
+@media (max-width: 860px) {
+	.body, .guest .body {grid-template-columns: minmax(0, 1fr); padding: 8px;}
+	.content_left, .head_panel {display: none;}
+	.head_nav {display: flex; margin-left: auto; gap: 2px;}
+	.logo {width: auto; flex: 0 1 auto; min-width: 0;}
+	.logo img {max-width: 100%;}
+	.button, .button2, .button_a {min-height: 42px;}
+	.button3 {width: 42px; height: 42px;}
+	.input, .input2 {font-size: 16px; min-height: 42px;}
+	.form_page label .input {font-size: 16px;}
+	#panel_notifications {left: 8px; bottom: 8px; max-width: calc(100vw - 16px);}
+	#dialog {height: calc(100dvh - 270px);}
+}
+
+@media (max-width: 560px) {
+	:root {--gap: 8px;}
+	.body {padding: 0;}
+	.wrap {border-radius: 0; padding: 8px;}
+	.block, .block1, .block2 {padding: 12px;}
+	.profil {min-height: 200px;}
+	.profil_avatar {width: 108px; height: 108px;}
+	.profil_button .button2 {flex: 1 1 40%;}
+	.panel {grid-template-columns: repeat(4, 1fr);}
+	.group_head {flex-direction: column; align-items: center; text-align: center;}
+	.group_info .status {text-align: center;}
+	.group_info .profil_button {justify-content: center;}
+	.photo_grid {grid-template-columns: repeat(3, 1fr); gap: 4px;}
+	.post_photos_many {grid-template-columns: repeat(2, 1fr);}
+	.albums {grid-template-columns: repeat(2, 1fr);}
+	.video_row {flex-direction: column;}
+	.video_row .video_link {width: 100%;}
+	.login {grid-template-columns: 1fr; padding: 16px;}
+	.login_about ul {display: none;}
+	.msg_body {max-width: 86%;}
+	.comm_replies {margin-left: 10px; padding-left: 8px;}
+	.comm .post_text, .link_re_comm {margin-left: 0;}
+	.player_time, .player_volume {display: none;}
+	.head_nav a {width: 42px;}
+	.list_row {flex-wrap: wrap;}
+	.list_row > .user_row {flex: 1 1 60%;}
+}

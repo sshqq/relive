@@ -1,0 +1,7 @@
+/* Полегшена версія: одна колонка без бічних панелей */
+.body {grid-template-columns: minmax(0, 1fr); max-width: 760px;}
+.head_in {max-width: 760px;}
+.head_nav {display: flex; margin-left: auto;}
+.logo {width: auto;}
+.foot {text-align: center;}
+.panel_foot {justify-content: center;}

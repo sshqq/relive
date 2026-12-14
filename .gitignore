@@ -1,0 +1,18 @@
+# Конфігурація та дані сайту
+/incfiles/config.php
+/incfiles/logs/*
+!/incfiles/logs/.htaccess
+/incfiles/backup/*
+!/incfiles/backup/.htaccess
+
+# Файли користувачів
+/files/**
+!/files/.htaccess
+!/files/mail/
+!/files/mail/.htaccess
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
